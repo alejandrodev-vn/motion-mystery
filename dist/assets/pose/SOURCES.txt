@@ -1,0 +1,6 @@
+MediaPipe Tasks Vision 0.10.21 (Apache 2.0)
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21
+
+MediaPipe Pose Landmarker Lite, float16 version 1
+https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker#models
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task

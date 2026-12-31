@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101610">
+  <meta name="description" content="Một góc nhỏ cho những trò chơi thư giãn, từ bổ củi giữa rừng đến các cảnh vận động bất ngờ.">
+  <meta property="og:title" content="Khoảng Thở">
+  <meta property="og:description" content="Thả lỏng một chút với những trò chơi thư giãn.">
+  <title>Khoảng Thở · Trò chơi thư giãn</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/platform.css">
+  <script type="module" src="/assets/library.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="site-wrap header-row">
+      <a class="brand" href="/" aria-current="page">
+        <img src="/assets/icon.png" width="34" height="34" alt="">
+        <span>Khoảng Thở</span>
+      </a>
+      <nav aria-label="Điều hướng">
+        <a class="nav-link" href="#thu-vien">Thư viện</a>
+      </nav>
+    </div>
+  </header>
+  <main id="noi-dung" class="site-wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="/assets/forest.webp" alt="" width="1440" height="860" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow">Trò chơi thư giãn</p>
+        <h1 id="hero-title">Thả lỏng<br><em>một chút.</em></h1>
+        <p class="hero-description">Một góc nhỏ cho những lúc muốn gác mọi thứ lại và làm gì đó bằng tay.</p>
+        <a class="primary-button hero-action" id="featured-game" href="/tro-choi/bo-cui/">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span>Chơi Bổ củi</span>
+        </a>
+      </div>
+    </section>
+    <section id="thu-vien" class="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <h2 id="library-title">Thư viện trò chơi</h2>
+        <span class="game-count" id="game-count"></span>
+      </div>
+      <ul class="game-grid" id="game-list" data-layout="single"></ul>
+      <template id="game-card">
+        <li class="game-card">
+          <a class="game-link">
+            <div class="game-media"><img alt="" loading="lazy" width="960" height="560"></div>
+            <div class="game-copy">
+              <span class="game-category"></span>
+              <h3></h3>
+              <p></p>
+              <span class="game-play"><span class="play-icon" aria-hidden="true"></span>Chơi ngay</span>
+            </div>
+          </a>
+        </li>
+      </template>
+      <noscript><p><a href="/tro-choi/bo-cui/">Bổ củi</a> · <a href="/tro-choi/tui-mu-van-dong/">Túi mù vận động</a></p></noscript>
+    </section>
+  </main>
+</body>
+</html>

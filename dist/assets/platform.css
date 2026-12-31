@@ -1,0 +1,175 @@
+:root {
+  color-scheme: dark;
+  --background: #101610;
+  --panel: #192219;
+  --line: #2c3a2c;
+  --text: #f3f1e6;
+  --muted: #bbcab8;
+  --accent: #d2eab4;
+  --focus: #dcf4c7;
+  --body-font: "Be Vietnam Pro", system-ui, sans-serif;
+  --display-font: Lora, Georgia, serif;
+  font-family: var(--body-font);
+  background: var(--background);
+  color: var(--text);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+[hidden] { display: none !important; }
+.site-wrap { width: min(calc(100% - 96px), 1250px); margin-inline: auto; }
+.site-header { border-bottom: 1px solid #273227; }
+.header-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 74px; }
+.brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; white-space: nowrap; font-size: 1.05rem; font-weight: 700; letter-spacing: -.035em; }
+.brand img { border-radius: 50%; }
+.nav-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 13px;
+  margin-right: -13px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.nav-link:hover { color: var(--text); background: #1e2a1e; }
+.skip-link { position: absolute; z-index: 5; top: 8px; left: 8px; padding: 10px 15px; transform: translateY(-150%); color: #182114; background: var(--accent); border-radius: 8px; }
+.skip-link:focus { transform: translateY(0); }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(470px, 45vw, 600px);
+  margin-top: 28px;
+  border: 1px solid #374733;
+  border-radius: 23px;
+  background: #1c291b;
+}
+.hero-image {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 58%;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #1b291b 0%, #1b291bf7 17%, #1b291be6 30%, #1b291b57 60%, #111f1612 84%),
+    linear-gradient(0deg, #101910a1, transparent 39%);
+}
+.hero-content { max-width: 640px; padding: 52px clamp(32px,6vw,90px) 58px; }
+.eyebrow { margin: 0 0 17px; color: #d6e6cb; font-size: .875rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.hero h1 {
+  margin: 0;
+  font: 400 clamp(3.4rem,7.2vw,7.1rem)/1.03 var(--display-font);
+  letter-spacing: -.055em;
+}
+.hero h1 em { color: var(--accent); font-weight: 400; }
+.hero-description { max-width: 340px; margin: 23px 0 28px; color: #dde4d7; line-height: 1.7; }
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 52px;
+  padding: 0 19px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #182114;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .18s;
+}
+.primary-button:hover { background: #ebfad5; }
+.play-icon {
+  width: 11px;
+  height: 12px;
+  flex: 0 0 auto;
+  background: currentColor;
+  clip-path: polygon(1% 0%, 100% 50%, 1% 100%);
+}
+
+.library { padding: 49px 0 60px; scroll-margin-top: 20px; }
+.section-heading { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 19px; }
+.section-heading h2 { margin: 0; font: 400 clamp(1.65rem,3.5vw,2.5rem)/1.25 var(--display-font); letter-spacing: -.036em; }
+.game-count { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); padding: 0; margin: 0; list-style: none; gap: 18px; }
+.game-card { min-width: 0; }
+.game-link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel);
+  text-decoration: none;
+  transition: background-color .18s, border-color .18s;
+}
+.game-link:hover { background: #212d21; border-color: #607758; }
+.game-media { position: relative; min-height: 190px; aspect-ratio: 1.8; overflow: hidden; background: #303b29; }
+.game-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 44%; transition: transform .25s ease-out; }
+.game-link:hover .game-media img { transform: scale(1.035); }
+.game-copy { display: flex; flex-direction: column; align-items: start; justify-content: center; min-width: 0; padding: 25px 28px; }
+.game-category { color: #c2d4b5; font-size: .875rem; font-weight: 600; }
+.game-copy h3 { margin: 7px 0 0; font: 400 clamp(1.65rem,3vw,2.3rem)/1.15 var(--display-font); letter-spacing: -.035em; }
+.game-copy p { max-width: 440px; margin: 10px 0 18px; color: var(--muted); line-height: 1.6; }
+.game-play { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .875rem; font-weight: 700; }
+.game-play .play-icon { width: 9px; height: 10px; }
+.game-grid[data-layout="single"] .game-link { grid-template-columns: minmax(240px, 36%) 1fr; grid-template-rows: 1fr; }
+.game-grid[data-layout="single"] .game-media { aspect-ratio: 2.15; }
+
+.player-wrap { width: min(calc(100% - 36px), 1450px); margin: 16px auto 20px; }
+#khoang-tho-wood-arcane .grain-scene { min-height: 438px; height: clamp(438px, calc(100svh - 112px), 900px); aspect-ratio: auto; }
+.player-wrap .grain-title h1 { font-family: var(--display-font); }
+.player-nav .nav-link { margin-right: 0; }
+
+@media (max-width: 760px) {
+  .site-wrap { width: calc(100% - 44px); }
+  .header-row { min-height: 66px; }
+  .hero { margin-top: 20px; min-height: 460px; }
+  .hero h1 { font-size: clamp(3.1rem,9.5vw,5rem); }
+  .hero-content { padding-inline: 32px; }
+  .hero-image { width: 100%; object-position: 63% center; }
+  .hero::after {
+    background: linear-gradient(90deg,#192719fc 0%,#192719d9 27%,#19271961 100%), linear-gradient(0deg,#101910a3,transparent 55%);
+  }
+  .library { padding-top: 39px; }
+  .game-copy { padding: 23px; }
+}
+@media (max-width: 520px) {
+  .site-wrap { width: calc(100% - 32px); }
+  .nav-link { padding-inline: 9px; margin-right: -9px; }
+  .hero { border-radius: 16px; min-height: 470px; align-items: end; }
+  .hero-image { height: 100%; object-position: 61% 40%; }
+  .hero::after { background: linear-gradient(0deg,#182617 0%,#182617f5 24%,#182617d4 48%,#1826173b 81%,#18261712 100%); }
+  .hero-content { padding: 96px 23px 30px; }
+  .hero h1 { font-size: clamp(2.85rem,12.2vw,3.85rem); }
+  .eyebrow { margin-bottom: 12px; font-size: .8125rem; }
+  .hero-description { margin-top: 16px; margin-bottom: 20px; }
+  .library { padding: 33px 0 40px; }
+  .section-heading { align-items: center; gap: 10px; }
+  .game-grid[data-layout="single"] .game-link { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .game-grid[data-layout="single"] .game-media { aspect-ratio: 1.8; }
+  .player-wrap { width: calc(100% - 16px); margin-top: 8px; }
+  #khoang-tho-wood-arcane .grain-scene { height: clamp(438px,calc(100svh - 94px),820px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .game-media img, .game-link, .primary-button { transition: none; }
+}
